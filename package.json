@@ -1,0 +1,24 @@
+{
+  "name": "xquare-supporter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "build": "bun run --filter './libs/*' --sequential build && bun run --filter './apps/*' --sequential build",
+    "dev:supporter": "bun run --filter @xquare/supporter dev",
+    "start:supporter": "bun run --filter @xquare/supporter start",
+    "deploy:supporter": "bun run --filter @xquare/supporter deploy",
+    "typecheck": "bun run --filter './libs/*' --sequential typecheck && bun run --filter './apps/*' --sequential typecheck"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.3.0"
+  }
+}

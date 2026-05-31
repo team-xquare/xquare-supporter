@@ -1,0 +1,29 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
+    "paths": {
+      "@contracts/*": ["../../libs/contracts/*"],
+      "@discord/*": ["../../libs/discord/*"],
+      "@utils/*": ["../../libs/utils/*"]
+    }
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["dist"],
+  "references": [
+    {
+      "path": "../../libs/contracts/tsconfig.json"
+    },
+    {
+      "path": "../../libs/discord/tsconfig.json"
+    },
+    {
+      "path": "../../libs/utils/tsconfig.json"
+    }
+  ]
+}
