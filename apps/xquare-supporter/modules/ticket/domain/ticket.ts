@@ -1,6 +1,6 @@
-import { XQUARE_ISSUE_FORM_FACTORY, XQUARE_ISSUE_FORM_SCHEMA } from "./form";
+import type { XQUARE_ISSUE_FORM_FACTORY, XQUARE_ISSUE_FORM_SCHEMA } from "./form";
 
-export type Ticket<T extends keyof typeof XQUARE_ISSUE_FORM_FACTORY> = {
+export type Ticket<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
   id: string;                               // Unique ticket identifier.
   type: T;                                  // Issue type that determines the form shape.
   assignees: string[];                      // Users responsible for handling the ticket.
