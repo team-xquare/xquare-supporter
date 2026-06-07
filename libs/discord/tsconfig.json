@@ -6,16 +6,8 @@
     "declarationMap": true,
     "outDir": "dist",
     "rootDir": ".",
-    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
-    "paths": {
-      "@contracts/*": ["../contracts/*"]
-    }
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
   },
   "include": ["**/*.ts"],
-  "exclude": ["dist"],
-  "references": [
-    {
-      "path": "../contracts/tsconfig.json"
-    }
-  ]
+  "exclude": ["dist"]
 }

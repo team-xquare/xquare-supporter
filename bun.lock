@@ -9,27 +9,26 @@
         "typescript": "^5.9.3",
       },
     },
-    "apps/xquare-supporter": {
-      "name": "@xquare/supporter",
+    "apps/xquare-supporter/discord": {
+      "name": "@xquare/supporter-discord",
       "version": "0.1.0",
       "dependencies": {
-        "@xquare/contracts": "workspace:*",
         "@xquare/discord": "workspace:*",
+        "@xquare/supporter-core": "workspace:*",
         "@xquare/utils": "workspace:*",
         "discord.js": "^14.26.4",
         "smol-toml": "^1.6.1",
         "zod": "^4.1.13",
       },
     },
-    "libs/contracts": {
-      "name": "@xquare/contracts",
+    "core/xquare-supporter": {
+      "name": "@xquare/supporter-core",
       "version": "0.1.0",
     },
     "libs/discord": {
       "name": "@xquare/discord",
       "version": "0.1.0",
       "dependencies": {
-        "@xquare/contracts": "workspace:*",
         "discord.js": "^14.26.4",
       },
     },
@@ -65,11 +64,11 @@
 
     "@vladfrangu/async_event_emitter": ["@vladfrangu/async_event_emitter@2.4.7", "", {}, "sha512-Xfe6rpCTxSxfbswi/W/Pz7zp1WWSNn4A0eW4mLkQUewCrXXtMj31lCg+iQyTkh/CkusZSq9eDflu7tjEDXUY6g=="],
 
-    "@xquare/contracts": ["@xquare/contracts@workspace:libs/contracts"],
-
     "@xquare/discord": ["@xquare/discord@workspace:libs/discord"],
 
-    "@xquare/supporter": ["@xquare/supporter@workspace:apps/xquare-supporter"],
+    "@xquare/supporter-core": ["@xquare/supporter-core@workspace:core/xquare-supporter"],
+
+    "@xquare/supporter-discord": ["@xquare/supporter-discord@workspace:apps/xquare-supporter/discord"],
 
     "@xquare/utils": ["@xquare/utils@workspace:libs/utils"],
 

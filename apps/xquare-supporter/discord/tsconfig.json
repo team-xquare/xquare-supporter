@@ -1,0 +1,24 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["dist"],
+  "references": [
+    {
+      "path": "../../../core/xquare-supporter/tsconfig.json"
+    },
+    {
+      "path": "../../../libs/discord/tsconfig.json"
+    },
+    {
+      "path": "../../../libs/utils/tsconfig.json"
+    }
+  ]
+}

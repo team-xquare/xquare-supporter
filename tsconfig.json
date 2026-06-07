@@ -2,16 +2,16 @@
   "files": [],
   "references": [
     {
-      "path": "./libs/contracts/tsconfig.json"
-    },
-    {
       "path": "./libs/discord/tsconfig.json"
     },
     {
       "path": "./libs/utils/tsconfig.json"
     },
     {
-      "path": "./apps/xquare-supporter/tsconfig.json"
+      "path": "./core/xquare-supporter/tsconfig.json"
+    },
+    {
+      "path": "./apps/xquare-supporter/discord/tsconfig.json"
     }
   ]
 }

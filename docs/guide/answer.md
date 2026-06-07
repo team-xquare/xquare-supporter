@@ -28,7 +28,7 @@ criteria, tool usage, implementation boundaries, or what will not be done unless
 the user explicitly asks for those details.
 
 Do not say things like the response will be web-reference-centered, based only on
-official documents, limited to practical examples, or that code will not be
+official docs, limited to practical examples, or that code will not be
 changed. Instead, state only the concrete deliverable that directly serves the
 user's goal.
 

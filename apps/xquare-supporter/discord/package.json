@@ -1,18 +1,17 @@
 {
-  "name": "@xquare/supporter",
+  "name": "@xquare/supporter-discord",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "bun build ./index.ts --outdir ./dist --target bun",
     "dev": "bun --watch ./index.ts",
-    "deploy": "bun ./scripts/deploy-commands.ts",
     "start": "bun ./index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@xquare/contracts": "workspace:*",
     "@xquare/discord": "workspace:*",
+    "@xquare/supporter-core": "workspace:*",
     "@xquare/utils": "workspace:*",
     "discord.js": "^14.26.4",
     "smol-toml": "^1.6.1",
