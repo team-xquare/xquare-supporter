@@ -1,5 +1,5 @@
 import { SlashCommandBuilder } from "discord.js";
-import type { DiscordCommand } from "../discord.command";
+import type { DiscordCommand } from "../discord-command";
 
 export const pingDiscordCommand: DiscordCommand = {
   data: new SlashCommandBuilder()

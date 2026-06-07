@@ -4,7 +4,7 @@ import {
   type Client,
   type InteractionReplyOptions,
 } from "discord.js";
-import type { DiscordCommand } from "./discord.command";
+import type { DiscordCommand } from "./discord-command";
 
 export function registerDiscordEvents(
   client: Client,

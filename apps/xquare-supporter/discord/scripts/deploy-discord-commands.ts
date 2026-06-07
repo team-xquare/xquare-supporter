@@ -1,6 +1,6 @@
 import { REST, Routes } from "discord.js";
 import { discordCommands } from "../adapter/input/commands";
-import { loadDiscordCommandDeploymentConfig } from "../config/discord.config";
+import { loadDiscordCommandDeploymentConfig } from "../config/discord-config";
 
 const config = loadDiscordCommandDeploymentConfig();
 const rest = new REST().setToken(config.token);
