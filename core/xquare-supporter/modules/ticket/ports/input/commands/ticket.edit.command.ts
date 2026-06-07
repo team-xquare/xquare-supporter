@@ -1,10 +1,10 @@
-import type { AccountId } from "../../../account/domain/account";
-import type { TeamId } from "../../../team/domain/team";
+import type { AccountId } from "../../../../account/domain/account";
+import type { TeamId } from "../../../../team/domain/team";
 import type {
   XQUARE_ISSUE_FORM_FACTORY,
   XQUARE_ISSUE_FORM_SCHEMA,
-} from "../../domain/form";
-import type { Ticket, TicketId } from "../../domain/ticket";
+} from "../../../domain/form";
+import type { Ticket, TicketId } from "../../../domain/ticket";
 
 export type EditTicketCommand<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
   ticketId: TicketId;
@@ -14,8 +14,8 @@ export type EditTicketCommand<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
   form?: Partial<XQUARE_ISSUE_FORM_SCHEMA<T>>;
 };
 
-export interface TicketEditUseCase {
-  edit<T extends keyof XQUARE_ISSUE_FORM_FACTORY>(
+export interface TicketEditCommandHandler {
+  execute<T extends keyof XQUARE_ISSUE_FORM_FACTORY>(
     command: EditTicketCommand<T>,
   ): Promise<Ticket<T>>;
 }

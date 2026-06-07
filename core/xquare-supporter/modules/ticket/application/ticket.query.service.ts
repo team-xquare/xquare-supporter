@@ -1,26 +1,26 @@
-import type { AnyTicket, TicketId } from "../domain/ticket";
+import type { AnyTicket } from "../domain/ticket";
 import type {
-  TicketListCriteria,
-  TicketRepository,
-} from "../ports/output/ticket.repository";
+  GetTicketQuery,
+  TicketGetQueryHandler,
+} from "../ports/input/queries/ticket.get.query";
+import type {
+  ListTicketsQuery,
+  TicketListQueryHandler,
+} from "../ports/input/queries/ticket.list.query";
+import type { TicketQueryRepository } from "../ports/output/ticket.query.repository";
 
-export type GetTicketQuery = {
-  ticketId: TicketId;
-};
+export class RepositoryTicketGetQueryHandler implements TicketGetQueryHandler {
+  constructor(private readonly ticketQueryRepository: TicketQueryRepository) {}
 
-export interface TicketQueryService {
-  getTicket(query: GetTicketQuery): Promise<AnyTicket | null>;
-  listTickets(criteria?: TicketListCriteria): Promise<AnyTicket[]>;
+  execute(query: GetTicketQuery): Promise<AnyTicket | null> {
+    return this.ticketQueryRepository.findById(query.ticketId);
+  }
 }
 
-export class RepositoryTicketQueryService implements TicketQueryService {
-  constructor(private readonly ticketRepository: TicketRepository) {}
+export class RepositoryTicketListQueryHandler implements TicketListQueryHandler {
+  constructor(private readonly ticketQueryRepository: TicketQueryRepository) {}
 
-  getTicket(query: GetTicketQuery): Promise<AnyTicket | null> {
-    return this.ticketRepository.findById(query.ticketId);
-  }
-
-  listTickets(criteria?: TicketListCriteria): Promise<AnyTicket[]> {
-    return this.ticketRepository.findMany(criteria);
+  execute(query?: ListTicketsQuery): Promise<AnyTicket[]> {
+    return this.ticketQueryRepository.findMany(query);
   }
 }

@@ -20,6 +20,8 @@ core/
         application/
         ports/
           input/
+            commands/
+            queries/
           output/
 
 apps/
@@ -41,7 +43,7 @@ libs/
 
 Business logic belongs to the core that owns the service. For example,
 `core/xquare-supporter` owns supporter ticket workflows, policies, domain
-entities, application services, and port contracts.
+entities, command/query handlers, application services, and port contracts.
 
 `apps/<service-name>/<platform>` owns platform runtime code. For example,
 `apps/xquare-supporter/discord` owns Discord bootstrapping, Discord SDK setup,
@@ -73,7 +75,8 @@ platform-neutral utility types
 Examples that do not fit `libs`:
 
 ```txt
-TicketRepository implementations
+TicketCommandRepository implementations
+TicketQueryRepository implementations
 ticket table mapping
 supporter ticket workflows
 Discord ticket command handling
@@ -99,12 +102,13 @@ variables, config files, HTTP clients, or app bootstrapping code.
 `libs` must never import from `apps` or `core`.
 
 Platform runtimes compose `core` and `libs`. For example, a Discord runtime may
-import `TicketRepository` from core and a database client from `libs/database`,
-then implement the repository adapter inside the Discord runtime.
+import `TicketCommandRepository` and `TicketQueryRepository` from core plus a
+database client from `libs/database`, then implement repository adapters inside
+the Discord runtime.
 
 ## Core Modules
 
-Use module-oriented layout inside each service core.
+Use module-oriented CQRS layout inside each service core.
 
 ```txt
 core/<service-name>/modules/<module-name>/
@@ -112,6 +116,8 @@ core/<service-name>/modules/<module-name>/
   application/
   ports/
     input/
+      commands/
+      queries/
     output/
 ```
 
@@ -119,20 +125,47 @@ core/<service-name>/modules/<module-name>/
 It must not depend on Discord, config files, environment variables, database
 clients, HTTP clients, or app bootstrapping code.
 
-`application` contains application service implementations and shared
-application logic used by the module. Application services implement inbound use
-case contracts and may depend on `domain` and `ports/output`. Do not use it as a
-miscellaneous folder.
+`application` contains command handler and query handler implementations plus
+shared application logic used by the module. Application services may depend on
+`domain` and `ports/output`. Do not use it as a miscellaneous folder.
 
-`ports/input` contains inbound contracts that describe the use cases exposed by
-the module. Use case interfaces such as `TicketOpenUseCase` belong directly in
-this directory.
+`ports/input/commands` contains inbound write contracts. Command files must name
+one state-changing operation and export a command payload plus a command handler
+interface. For example, `ticket.open.command.ts` exports `OpenTicketCommand` and
+`TicketOpenCommandHandler`.
+
+`ports/input/queries` contains inbound read contracts. Query files must name one
+read operation and export a query payload plus a query handler interface. For
+example, `ticket.get.query.ts` exports `GetTicketQuery` and
+`TicketGetQueryHandler`.
 
 `ports/output` contains outbound contracts required by application services,
-such as repository, notifier, user lookup, or external service interfaces.
+such as command repositories, query repositories, notifier, user lookup, or
+external service interfaces.
 
 Core ports are contracts, not adapters. Do not place Discord command handlers,
 Slack handlers, database implementations, or SDK-specific code in `core`.
+
+## CQRS Rules
+
+This workspace uses CQRS in service cores.
+
+Commands change state. Command handlers should live behind
+`ports/input/commands` contracts and should depend on command-side output ports
+such as `TicketCommandRepository`. Command contracts should not expose read
+filters or list/search behavior.
+
+Queries read state. Query handlers should live behind `ports/input/queries`
+contracts and should depend on query-side output ports such as
+`TicketQueryRepository`. Query contracts must not mutate domain state.
+
+Command and query repositories are separate contracts even when one database
+adapter implements both. Keep the separation in `core`; adapter composition can
+wire one concrete class to both ports when that is practical.
+
+Use `execute(...)` as the handler method name for both commands and queries.
+The contract type name carries the operation name, such as
+`TicketAssignCommandHandler` or `TicketListQueryHandler`.
 
 ## Platform Runtimes
 
@@ -153,11 +186,12 @@ instantiate application services, and register platform handlers.
 
 `adapter/input` contains inbound adapter code for the platform. For Discord,
 this includes command, event, modal, button, and interaction handlers that
-translate Discord input into core inbound use case commands.
+translate Discord input into core command or query handler calls.
 
 `adapter/output` contains outbound adapter implementations for the platform
-runtime. For example, a database-backed `TicketRepository` implementation may
-live here if it maps core tickets to database rows.
+runtime. For example, database-backed `TicketCommandRepository` and
+`TicketQueryRepository` implementations may live here if they map core tickets
+to database documents or rows.
 
 Platform adapter code may depend on `core`, `libs`, and platform SDKs. Keep
 business decisions in core; adapters should translate, call, and persist.
@@ -198,7 +232,7 @@ Examples that do not fit `libs/discord`:
 
 ```txt
 ticket open command handling
-TicketOpenUseCase calls
+TicketOpenCommandHandler calls
 supporter-specific Discord channel policy
 ```
 
