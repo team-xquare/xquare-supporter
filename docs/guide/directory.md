@@ -101,10 +101,36 @@ variables, config files, HTTP clients, or app bootstrapping code.
 
 `libs` must never import from `apps` or `core`.
 
+Database SDK access must go through `libs/database`. Runtime apps and adapters
+must not import `mongodb` or another database SDK directly. `libs/database`
+owns client construction, connection lifecycle, and low-level database access.
+It receives connection settings from the runtime instead of reading environment
+variables itself.
+
 Platform runtimes compose `core` and `libs`. For example, a Discord runtime may
 import `TicketCommandRepository` and `TicketQueryRepository` from core plus a
 database client from `libs/database`, then implement repository adapters inside
 the Discord runtime.
+
+## Database Library
+
+Use `libs/database` as the only workspace boundary that imports a database SDK.
+
+```txt
+apps/<service-name>/<platform>/adapter/output
+  -> @xquare/database
+  -> core repository ports
+
+core/<service-name>
+  -> repository port contracts only
+```
+
+Repository adapters remain in the owning runtime app because entity mapping and
+repository behavior are service-specific. They receive a database connection
+from `@xquare/database` and implement the core command/query repository ports.
+
+Do not put ticket document schemas, ticket repository implementations, domain
+mapping, or application policy in `libs/database`.
 
 ## Core Modules
 

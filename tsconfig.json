@@ -2,6 +2,9 @@
   "files": [],
   "references": [
     {
+      "path": "./libs/database/tsconfig.json"
+    },
+    {
       "path": "./libs/discord/tsconfig.json"
     },
     {
