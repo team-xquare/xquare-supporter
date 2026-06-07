@@ -8,7 +8,6 @@ import type { Ticket } from "../../domain/ticket";
 
 export type OpenTicketCommand<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
   type: T;
-  assignees: AccountId[];
   requesters: AccountId[];
   team: TeamId;
   form: XQUARE_ISSUE_FORM_SCHEMA<T>;
