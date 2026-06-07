@@ -5,6 +5,6 @@ export type CloseTicketCommand = {
   closedAt?: Date;
 };
 
-export interface TicketCloseCommandHandler {
+export interface CloseTicketCommandHandler {
   execute(command: CloseTicketCommand): Promise<AnyTicket>;
 }

@@ -6,6 +6,6 @@ export type AssignTicketCommand = {
   assignees: AccountId[];
 };
 
-export interface TicketAssignCommandHandler {
+export interface AssignTicketCommandHandler {
   execute(command: AssignTicketCommand): Promise<AnyTicket>;
 }

@@ -4,6 +4,6 @@ export type GetTicketQuery = {
   ticketId: TicketId;
 };
 
-export interface TicketGetQueryHandler {
+export interface GetTicketQueryHandler {
   execute(query: GetTicketQuery): Promise<AnyTicket | null>;
 }

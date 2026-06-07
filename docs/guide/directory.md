@@ -131,13 +131,13 @@ shared application logic used by the module. Application services may depend on
 
 `ports/input/commands` contains inbound write contracts. Command files must name
 one state-changing operation and export a command payload plus a command handler
-interface. For example, `ticket.open.command.ts` exports `OpenTicketCommand` and
-`TicketOpenCommandHandler`.
+interface. For example, `open.ticket.command.ts` exports `OpenTicketCommand` and
+`OpenTicketCommandHandler`.
 
 `ports/input/queries` contains inbound read contracts. Query files must name one
 read operation and export a query payload plus a query handler interface. For
-example, `ticket.get.query.ts` exports `GetTicketQuery` and
-`TicketGetQueryHandler`.
+example, `get.ticket.query.ts` exports `GetTicketQuery` and
+`GetTicketQueryHandler`.
 
 `ports/output` contains outbound contracts required by application services,
 such as command repositories, query repositories, notifier, user lookup, or
@@ -165,7 +165,7 @@ wire one concrete class to both ports when that is practical.
 
 Use `execute(...)` as the handler method name for both commands and queries.
 The contract type name carries the operation name, such as
-`TicketAssignCommandHandler` or `TicketListQueryHandler`.
+`AssignTicketCommandHandler` or `ListTicketsQueryHandler`.
 
 ## Platform Runtimes
 
@@ -232,7 +232,7 @@ Examples that do not fit `libs/discord`:
 
 ```txt
 ticket open command handling
-TicketOpenCommandHandler calls
+OpenTicketCommandHandler calls
 supporter-specific Discord channel policy
 ```
 

@@ -3,6 +3,6 @@ import type { TicketQueryCriteria } from "../../../domain/query";
 
 export type ListTicketsQuery = TicketQueryCriteria;
 
-export interface TicketListQueryHandler {
+export interface ListTicketsQueryHandler {
   execute(query?: ListTicketsQuery): Promise<AnyTicket[]>;
 }

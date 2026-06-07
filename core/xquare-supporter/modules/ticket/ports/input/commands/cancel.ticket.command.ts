@@ -5,6 +5,6 @@ export type CancelTicketCommand = {
   canceledAt?: Date;
 };
 
-export interface TicketCancelCommandHandler {
+export interface CancelTicketCommandHandler {
   execute(command: CancelTicketCommand): Promise<AnyTicket>;
 }

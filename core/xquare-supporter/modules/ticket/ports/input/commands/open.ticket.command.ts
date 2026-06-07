@@ -13,7 +13,7 @@ export type OpenTicketCommand<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
   form: XQUARE_ISSUE_FORM_SCHEMA<T>;
 };
 
-export interface TicketOpenCommandHandler {
+export interface OpenTicketCommandHandler {
   execute<T extends keyof XQUARE_ISSUE_FORM_FACTORY>(
     command: OpenTicketCommand<T>,
   ): Promise<Ticket<T>>;

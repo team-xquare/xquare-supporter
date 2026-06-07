@@ -14,7 +14,7 @@ export type EditTicketCommand<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
   form?: Partial<XQUARE_ISSUE_FORM_SCHEMA<T>>;
 };
 
-export interface TicketEditCommandHandler {
+export interface EditTicketCommandHandler {
   execute<T extends keyof XQUARE_ISSUE_FORM_FACTORY>(
     command: EditTicketCommand<T>,
   ): Promise<Ticket<T>>;
