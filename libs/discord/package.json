@@ -14,7 +14,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@xquare/contracts": "workspace:*",
     "discord.js": "^14.26.4"
   }
 }

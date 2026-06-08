@@ -4,15 +4,16 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "apps/*",
+    "core/*",
+    "apps/*/*",
     "libs/*"
   ],
   "scripts": {
-    "build": "bun run --filter './libs/*' --sequential build && bun run --filter './apps/*' --sequential build",
-    "dev:supporter": "bun run --filter @xquare/supporter dev",
-    "start:supporter": "bun run --filter @xquare/supporter start",
-    "deploy:supporter": "bun run --filter @xquare/supporter deploy",
-    "typecheck": "bun run --filter './libs/*' --sequential typecheck && bun run --filter './apps/*' --sequential typecheck"
+    "build": "bun run --filter './libs/*' --sequential build && bun run --filter './core/*' --sequential build && bun run --filter './apps/*/*' --sequential build",
+    "deploy:supporter:discord:commands": "bun run --filter @xquare/supporter-discord deploy:commands",
+    "dev:supporter:discord": "bun run --filter @xquare/supporter-discord dev",
+    "start:supporter:discord": "bun run --filter @xquare/supporter-discord start",
+    "typecheck": "bun run --filter './libs/*' --sequential typecheck && bun run --filter './core/*' --sequential typecheck && bun run --filter './apps/*/*' --sequential typecheck"
   },
   "devDependencies": {
     "@types/bun": "^1.3.14",

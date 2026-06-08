@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Use this file only to route coding agents to the smallest relevant guide files. Detailed project rules live in `documents/guide`.
+Use this file only to route coding agents to the smallest relevant guide files. Detailed project rules live in `docs/guide`.
 
 ## Reading Limits
 
-Do not read guide files speculatively or read all of `documents/guide` by default.
+Do not read guide files speculatively or read all of `docs/guide` by default.
 
 Read only the guide whose scope directly matches the current request, files to be touched, or commands to be run. Do not read unrelated guides just to be thorough, reduce uncertainty, or understand the whole project.
 
@@ -18,23 +18,23 @@ If the user asks about guide files, read only the guide files named or directly 
 
 ## Required Guides
 
-For user-facing responses, apply `documents/guide/answer.md`. If already known in the current context, do not reread it for simple non-changing requests.
+For user-facing responses, apply `docs/guide/answer.md`. If already known in the current context, do not reread it for simple non-changing requests.
 
 For any file-changing work, read:
 
-* `documents/guide/common.md`
-* `documents/guide/git.md`
+* `docs/guide/common.md`
+* `docs/guide/git.md`
 
 Then read only additional guides that directly match the task.
 
-For TypeScript code changes, always read `documents/guide/typescript.md` before writing or editing TypeScript.
+For TypeScript code changes, always read `docs/guide/typescript.md` before writing or editing TypeScript.
 
-For directory creation, movement, naming, or ownership decisions, read `documents/guide/directory.md`.
+For directory creation, movement, naming, or ownership decisions, read `docs/guide/directory.md`.
 
 ## Guide Map
 
-* `documents/guide/answer.md`: response behavior, factual-answer grounding, concise status/progress language.
-* `documents/guide/common.md`: common coding-agent workflow, library preference, verification, and maintenance rules.
-* `documents/guide/directory.md`: app, module, library, contract, adapter, script, and config directory ownership rules.
-* `documents/guide/typescript.md`: typescript code convention.
-* `documents/guide/git.md`: GitHub issues, worktrees, branches, commits, pull requests, merge/rebase, tags, releases, lockfiles, generated files, secrets, and history management.
+* `docs/guide/answer.md`: response behavior, factual-answer grounding, concise status/progress language.
+* `docs/guide/common.md`: common coding-agent workflow, library preference, verification, and maintenance rules.
+* `docs/guide/directory.md`: app, module, library, contract, adapter, script, and config directory ownership rules.
+* `docs/guide/typescript.md`: typescript code convention.
+* `docs/guide/git.md`: GitHub issues, worktrees, branches, commits, pull requests, merge/rebase, tags, releases, lockfiles, generated files, secrets, and history management.
