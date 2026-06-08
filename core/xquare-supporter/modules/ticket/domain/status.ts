@@ -1,8 +1,14 @@
-export enum XQUARE_ISSUE_STATUS {
-    INVESTIGATING  = "XQUARE_ISSUE_INVESTIGATING",
-    IDENTIFIED = "XQUARE_ISSUE_IDENTIFIED",
-    MONITORING  = "XQUARE_ISSUE_MONITORING",
-    RESOLVED = "XQUARE_ISSUE_RESOLVED",
-    PENDING = "XQUARE_ISSUE_PENDING",
-    CANCELED = "XQUARE_ISSUE_CANCELED",
+/**
+ * Lifecycle state for a support ticket.
+ *
+ * Values intentionally keep the XQUARE-prefixed wire format used by stored
+ * tickets and external integrations.
+ */
+export enum XquareIssueStatus {
+  Investigating = "XQUARE_ISSUE_INVESTIGATING",
+  Identified = "XQUARE_ISSUE_IDENTIFIED",
+  Monitoring = "XQUARE_ISSUE_MONITORING",
+  Resolved = "XQUARE_ISSUE_RESOLVED",
+  Pending = "XQUARE_ISSUE_PENDING",
+  Canceled = "XQUARE_ISSUE_CANCELED",
 }

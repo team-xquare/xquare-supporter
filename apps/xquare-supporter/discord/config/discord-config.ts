@@ -18,6 +18,9 @@ export type DiscordCommandDeploymentConfig = DiscordRuntimeConfig & {
   guildId: string;
 };
 
+/**
+ * Loads environment required to run the Discord bot process.
+ */
 export function loadDiscordRuntimeConfig(): DiscordRuntimeConfig {
   const config = runtimeConfigSchema.parse(Bun.env);
 
@@ -26,6 +29,9 @@ export function loadDiscordRuntimeConfig(): DiscordRuntimeConfig {
   };
 }
 
+/**
+ * Loads the additional identifiers required to publish guild slash commands.
+ */
 export function loadDiscordCommandDeploymentConfig(): DiscordCommandDeploymentConfig {
   const config = commandDeploymentConfigSchema.parse(Bun.env);
 

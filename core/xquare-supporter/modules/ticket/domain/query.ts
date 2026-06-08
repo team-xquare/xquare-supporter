@@ -1,11 +1,14 @@
 import type { AccountId } from "../../account/domain/account";
 import type { TeamId } from "../../team/domain/team";
-import type { XQUARE_ISSUE_FORM_FACTORY } from "./form";
-import type { XQUARE_ISSUE_STATUS } from "./status";
+import type { XquareIssueFormFactory } from "./form";
+import type { XquareIssueStatus } from "./status";
 
+/**
+ * Optional filters used by read-side ticket queries.
+ */
 export type TicketQueryCriteria = {
-  type?: keyof XQUARE_ISSUE_FORM_FACTORY;
-  status?: XQUARE_ISSUE_STATUS;
+  type?: keyof XquareIssueFormFactory;
+  status?: XquareIssueStatus;
   assignee?: AccountId;
   requester?: AccountId;
   team?: TeamId;
