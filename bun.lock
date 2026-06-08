@@ -17,6 +17,7 @@
       "name": "@xquare/supporter-discord",
       "version": "0.1.0",
       "dependencies": {
+        "@xquare/database": "workspace:*",
         "@xquare/discord": "workspace:*",
         "@xquare/supporter-core": "workspace:*",
         "@xquare/utils": "workspace:*",

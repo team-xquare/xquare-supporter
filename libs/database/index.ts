@@ -6,6 +6,8 @@ import {
   type MongoClientOptions,
 } from "mongodb";
 
+export type { Document as MongoDocument };
+
 export type MongoDatabaseConfig = {
   uri: string;
   databaseName: string;
