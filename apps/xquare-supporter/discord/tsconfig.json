@@ -12,6 +12,9 @@
   "exclude": ["dist"],
   "references": [
     {
+      "path": "../../../libs/database/tsconfig.json"
+    },
+    {
       "path": "../../../core/xquare-supporter/tsconfig.json"
     },
     {

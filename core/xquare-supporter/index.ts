@@ -18,6 +18,10 @@ export type {
   CancelTicketCommandHandler,
 } from "./modules/ticket/ports/input/commands/cancel-ticket-command";
 export type {
+  ChangeTicketStatusCommand,
+  ChangeTicketStatusCommandHandler,
+} from "./modules/ticket/ports/input/commands/change-ticket-status-command";
+export type {
   CloseTicketCommand,
   CloseTicketCommandHandler,
 } from "./modules/ticket/ports/input/commands/close-ticket-command";
@@ -47,3 +51,11 @@ export {
 export {
   RepositoryListTicketsQueryHandler,
 } from "./modules/ticket/application/list-ticket-query-handler";
+export {
+  RepositoryAssignTicketCommandHandler,
+  RepositoryCancelTicketCommandHandler,
+  RepositoryChangeTicketStatusCommandHandler,
+  RepositoryCloseTicketCommandHandler,
+  RepositoryEditTicketCommandHandler,
+  RepositoryOpenTicketCommandHandler,
+} from "./modules/ticket/application/ticket-command-handlers";
