@@ -16,7 +16,6 @@ import type { DiscordInteractionContext } from "./discord-command";
 import {
   createTicketEmbed,
   formatIssueType,
-  formatTicket,
   issueTypeChoices,
   isXquareIssueType,
 } from "./ticket-discord-format";

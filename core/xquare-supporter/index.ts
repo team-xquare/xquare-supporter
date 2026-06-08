@@ -7,7 +7,11 @@ export type {
 } from "./modules/ticket/domain/form";
 export type { TicketQueryCriteria } from "./modules/ticket/domain/query";
 export { XquareIssueStatus } from "./modules/ticket/domain/status";
-export type { AnyTicket, Ticket, TicketId } from "./modules/ticket/domain/ticket";
+export type {
+  AnyTicket,
+  Ticket,
+  TicketId,
+} from "./modules/ticket/domain/ticket";
 export { XquareIssueType } from "./modules/ticket/domain/type";
 export type {
   AssignTicketCommand,
