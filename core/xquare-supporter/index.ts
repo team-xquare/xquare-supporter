@@ -7,7 +7,11 @@ export type {
 } from "./modules/ticket/domain/form";
 export type { TicketQueryCriteria } from "./modules/ticket/domain/query";
 export { XquareIssueStatus } from "./modules/ticket/domain/status";
-export type { AnyTicket, Ticket, TicketId } from "./modules/ticket/domain/ticket";
+export type {
+  AnyTicket,
+  Ticket,
+  TicketId,
+} from "./modules/ticket/domain/ticket";
 export { XquareIssueType } from "./modules/ticket/domain/type";
 export type {
   AssignTicketCommand,
@@ -38,12 +42,6 @@ export type {
   ListTicketsQueryHandler,
 } from "./modules/ticket/ports/input/queries/list-ticket-query";
 export type { TicketCommandRepository } from "./modules/ticket/ports/output/ticket-command-repository";
-export type {
-  TicketQueryRepository,
-} from "./modules/ticket/ports/output/ticket-query-repository";
-export {
-  RepositoryGetTicketQueryHandler,
-} from "./modules/ticket/application/get-ticket-query-handler";
-export {
-  RepositoryListTicketsQueryHandler,
-} from "./modules/ticket/application/list-ticket-query-handler";
+export type { TicketQueryRepository } from "./modules/ticket/ports/output/ticket-query-repository";
+export { RepositoryGetTicketQueryHandler } from "./modules/ticket/application/get-ticket-query-handler";
+export { RepositoryListTicketsQueryHandler } from "./modules/ticket/application/list-ticket-query-handler";

@@ -36,7 +36,10 @@ export function registerDiscordEvents(
     try {
       await command.execute(interaction);
     } catch (error) {
-      console.error(`Discord command failed: ${interaction.commandName}`, error);
+      console.error(
+        `Discord command failed: ${interaction.commandName}`,
+        error,
+      );
 
       const response: InteractionReplyOptions = {
         content: "명령어 실행 중 오류가 발생했습니다.",
