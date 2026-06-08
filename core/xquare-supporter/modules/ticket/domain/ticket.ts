@@ -1,20 +1,31 @@
 import type { AccountId } from "../../account/domain/account";
 import type { TeamId } from "../../team/domain/team";
-import type { XQUARE_ISSUE_FORM_FACTORY, XQUARE_ISSUE_FORM_SCHEMA } from "./form";
-import { XQUARE_ISSUE_STATUS } from "./status";
+import type { XquareIssueFormFactory, XquareIssueFormSchema } from "./form";
+import type { XquareIssueStatus } from "./status";
 
+/** Stable identifier for a support ticket. */
 export type TicketId = string;
 
-export type Ticket<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
-  _id: TicketId;                            // Unique ticket identifier.
-  type: T;                                  // Issue type that determines the form shape.
-  status: XQUARE_ISSUE_STATUS;
-  assignees: AccountId[];                   // Users responsible for handling the ticket.
-  requesters: AccountId[];                  // Users who requested or reported the ticket.
+/**
+ * Support ticket whose form shape is derived from its issue type.
+ */
+export type Ticket<T extends keyof XquareIssueFormFactory> = {
+  /** Unique ticket identifier. */
+  _id: TicketId;
+  /** Issue type that determines the strongly typed form payload. */
+  type: T;
+  status: XquareIssueStatus;
+  /** Accounts responsible for handling the ticket. */
+  assignees: AccountId[];
+  /** Accounts that requested or reported the ticket. */
+  requesters: AccountId[];
   team: TeamId;
-  form: XQUARE_ISSUE_FORM_SCHEMA<T>;        // Issue-specific form payload.
-  openedAt: Date;                           // Date and time when the ticket was opened.
-  closedAt: Date | null;                    // Date and time when the ticket was closed, or null if open.
+  /** Issue-specific form payload. */
+  form: XquareIssueFormSchema<T>;
+  /** Date and time when the ticket was opened. */
+  openedAt: Date;
+  /** Date and time when the ticket was closed, or null if it is still open. */
+  closedAt: Date | null;
 };
 
-export type AnyTicket = Ticket<keyof XQUARE_ISSUE_FORM_FACTORY>;
+export type AnyTicket = Ticket<keyof XquareIssueFormFactory>;

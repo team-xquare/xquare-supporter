@@ -1,21 +1,27 @@
 import type { AccountId } from "../../../../account/domain/account";
 import type { TeamId } from "../../../../team/domain/team";
 import type {
-  XQUARE_ISSUE_FORM_FACTORY,
-  XQUARE_ISSUE_FORM_SCHEMA,
+  XquareIssueFormFactory,
+  XquareIssueFormSchema,
 } from "../../../domain/form";
 import type { Ticket, TicketId } from "../../../domain/ticket";
 
-export type EditTicketCommand<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
+/**
+ * Partially updates mutable ticket fields while preserving the issue type.
+ */
+export type EditTicketCommand<T extends keyof XquareIssueFormFactory> = {
   ticketId: TicketId;
   assignees?: AccountId[];
   requesters?: AccountId[];
   team?: TeamId;
-  form?: Partial<XQUARE_ISSUE_FORM_SCHEMA<T>>;
+  form?: Partial<XquareIssueFormSchema<T>>;
 };
 
+/**
+ * Handles edits for a ticket with an issue-type-specific form payload.
+ */
 export interface EditTicketCommandHandler {
-  execute<T extends keyof XQUARE_ISSUE_FORM_FACTORY>(
+  execute<T extends keyof XquareIssueFormFactory>(
     command: EditTicketCommand<T>,
   ): Promise<Ticket<T>>;
 }

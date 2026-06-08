@@ -6,6 +6,9 @@ import {
 } from "discord.js";
 import type { DiscordCommand } from "./discord-command";
 
+/**
+ * Wires Discord client events to runtime command handlers.
+ */
 export function registerDiscordEvents(
   client: Client,
   commands: readonly DiscordCommand[],
@@ -40,6 +43,8 @@ export function registerDiscordEvents(
         flags: MessageFlags.Ephemeral,
       };
 
+      // Discord interactions can be acknowledged only once. Follow up when a
+      // command already replied or deferred before throwing.
       if (interaction.replied || interaction.deferred) {
         await interaction.followUp(response);
         return;

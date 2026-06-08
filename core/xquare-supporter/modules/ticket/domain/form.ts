@@ -1,100 +1,103 @@
-import { XQUARE_ISSUE_TYPE } from "./type";
+import type { XquareIssueType } from "./type";
 
-export type XQUARE_ISSUE_FORM_FACTORY = {
-  // Login, token, session, or identity verification failed.
-  [XQUARE_ISSUE_TYPE.XQUARE_AUTHENTICATION_FAILED]: () => {
+/**
+ * Maps each issue type to the exact form payload required to open that ticket.
+ */
+export type XquareIssueFormFactory = {
+  /** Login, token, session, or identity verification failed. */
+  [XquareIssueType.AuthenticationFailed]: () => {
     title: string;
     description: string;
     occurredAt: Date;
   };
 
-  // Permission, role, policy, or access control issue after authentication.
-  [XQUARE_ISSUE_TYPE.XQUARE_AUTHORIZATION_FAILED]: () => {
+  /** Permission, role, policy, or access control issue after authentication. */
+  [XquareIssueType.AuthorizationFailed]: () => {
     title: string;
     description: string;
     occurredAt: Date;
   };
 
-  // TLS/SSL certificate expired, invalid, misconfigured, or near expiration.
-  [XQUARE_ISSUE_TYPE.XQUARE_CERTIFICATE_EXPIRED]: () => {
+  /** TLS/SSL certificate expired, invalid, misconfigured, or near expiration. */
+  [XquareIssueType.CertificateExpired]: () => {
     title: string;
     description: string;
     service: string[];
     occurredAt: Date;
   };
 
-  // Invalid, missing, or incorrect configuration.
-  [XQUARE_ISSUE_TYPE.XQUARE_CONFIGURATION_ERROR]: () => {
+  /** Invalid, missing, or incorrect configuration. */
+  [XquareIssueType.ConfigurationError]: () => {
     title: string;
     description: string;
     service: string[];
   };
 
-  // Database connection, query, migration, or data consistency issue.
-  [XQUARE_ISSUE_TYPE.XQUARE_DATABASE_ERROR]: () => {
+  /** Database connection, query, migration, or data consistency issue. */
+  [XquareIssueType.DatabaseError]: () => {
     title: string;
     description: string;
     service: string[];
   };
 
-  // Deployment failed before completion, including build, release, or pipeline errors.
-  [XQUARE_ISSUE_TYPE.XQUARE_DEPLOYMENT_FAILED]: () => {
+  /** Deployment failed before completion, including build, release, or pipeline errors. */
+  [XquareIssueType.DeploymentFailed]: () => {
     title: string;
     description: string;
     service: string[];
     occurredAt: Date;
   };
 
-  // Rollback is required, failed, or caused an issue.
-  [XQUARE_ISSUE_TYPE.XQUARE_DEPLOYMENT_ROLLBACK]: () => {
+  /** Rollback is required, failed, or caused an issue. */
+  [XquareIssueType.DeploymentRollback]: () => {
     title: string;
     description: string;
     service: string[];
     deploy: string;
   };
 
-  // Deployment completed or is running, but takes unusually long.
-  [XQUARE_ISSUE_TYPE.XQUARE_DEPLOYMENT_SLOW]: () => {
+  /** Deployment completed or is running, but takes unusually long. */
+  [XquareIssueType.DeploymentSlow]: () => {
     title: string;
     description: string;
     service: string[];
     occurredAt: Date;
   };
 
-  // Request for a new feature or product improvement.
-  [XQUARE_ISSUE_TYPE.XQUARE_FEATURE_REQUEST]: () => {
+  /** Request for a new feature or product improvement. */
+  [XquareIssueType.FeatureRequest]: () => {
     title: string;
     description: string;
   };
 
-  // General question that does not indicate a technical incident.
-  [XQUARE_ISSUE_TYPE.XQUARE_GENERAL_INQUIRY]: () => {
+  /** General question that does not indicate a technical incident. */
+  [XquareIssueType.GeneralInquiry]: () => {
     title: string;
     description: string;
   };
 
-  // DNS, routing, firewall, connectivity, or external network issue.
-  [XQUARE_ISSUE_TYPE.XQUARE_NETWORK_ERROR]: () => {
-    title: string;
-    description: string;
-    service: string[];
-  };
-
-  // Fallback type when no other issue type applies.
-  [XQUARE_ISSUE_TYPE.XQUARE_OTHER]: () => {
-    title: string;
-    description: string;
-  };
-
-  // Infrastructure or runtime resource limits, such as CPU, memory, or disk.
-  [XQUARE_ISSUE_TYPE.XQUARE_RESOURCE_LIMIT]: () => {
+  /** DNS, routing, firewall, connectivity, or external network issue. */
+  [XquareIssueType.NetworkError]: () => {
     title: string;
     description: string;
     service: string[];
   };
 
-  // Service is reachable, but response time is slower than expected.
-  [XQUARE_ISSUE_TYPE.XQUARE_SERVICE_LATENCY]: () => {
+  /** Fallback type when no other issue type applies. */
+  [XquareIssueType.Other]: () => {
+    title: string;
+    description: string;
+  };
+
+  /** Infrastructure or runtime resource limits, such as CPU, memory, or disk. */
+  [XquareIssueType.ResourceLimit]: () => {
+    title: string;
+    description: string;
+    service: string[];
+  };
+
+  /** Service is reachable, but response time is slower than expected. */
+  [XquareIssueType.ServiceLatency]: () => {
     title: string;
     description: string;
     service: string[];
@@ -102,16 +105,16 @@ export type XQUARE_ISSUE_FORM_FACTORY = {
     occurredAt: Date;
   };
 
-  // Service is unavailable or unreachable.
-  [XQUARE_ISSUE_TYPE.XQUARE_SERVICE_OUTAGE]: () => {
+  /** Service is unavailable or unreachable. */
+  [XquareIssueType.ServiceOutage]: () => {
     title: string;
     description: string;
     service: string[];
     occurredAt: Date;
   };
 
-  // Persistent volume, object storage, mount, or file access issue.
-  [XQUARE_ISSUE_TYPE.XQUARE_STORAGE_ERROR]: () => {
+  /** Persistent volume, object storage, mount, or file access issue. */
+  [XquareIssueType.StorageError]: () => {
     title: string;
     description: string;
     service: string[];
@@ -119,5 +122,8 @@ export type XQUARE_ISSUE_FORM_FACTORY = {
   };
 };
 
-export type XQUARE_ISSUE_FORM_SCHEMA<T extends keyof XQUARE_ISSUE_FORM_FACTORY> =
-  ReturnType<XQUARE_ISSUE_FORM_FACTORY[T]>;
+/**
+ * Resolves the form payload type for one issue type.
+ */
+export type XquareIssueFormSchema<T extends keyof XquareIssueFormFactory> =
+  ReturnType<XquareIssueFormFactory[T]>;

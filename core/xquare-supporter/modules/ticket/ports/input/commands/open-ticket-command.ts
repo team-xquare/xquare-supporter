@@ -1,20 +1,26 @@
 import type { AccountId } from "../../../../account/domain/account";
 import type { TeamId } from "../../../../team/domain/team";
 import type {
-  XQUARE_ISSUE_FORM_FACTORY,
-  XQUARE_ISSUE_FORM_SCHEMA,
+  XquareIssueFormFactory,
+  XquareIssueFormSchema,
 } from "../../../domain/form";
 import type { Ticket } from "../../../domain/ticket";
 
-export type OpenTicketCommand<T extends keyof XQUARE_ISSUE_FORM_FACTORY> = {
+/**
+ * Creates a new support ticket with a form payload matched to the issue type.
+ */
+export type OpenTicketCommand<T extends keyof XquareIssueFormFactory> = {
   type: T;
   requesters: AccountId[];
   team: TeamId;
-  form: XQUARE_ISSUE_FORM_SCHEMA<T>;
+  form: XquareIssueFormSchema<T>;
 };
 
+/**
+ * Handles ticket creation.
+ */
 export interface OpenTicketCommandHandler {
-  execute<T extends keyof XQUARE_ISSUE_FORM_FACTORY>(
+  execute<T extends keyof XquareIssueFormFactory>(
     command: OpenTicketCommand<T>,
   ): Promise<Ticket<T>>;
 }

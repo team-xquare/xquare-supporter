@@ -12,6 +12,12 @@ export type MongoDatabaseConfig = {
   clientOptions?: MongoClientOptions;
 };
 
+/**
+ * Small lifecycle wrapper around the MongoDB driver.
+ *
+ * Runtime apps provide configuration and decide when to connect or close; this
+ * library owns only low-level client construction and collection access.
+ */
 export class MongoDatabase {
   private readonly client: MongoClient;
   private database: Db | null = null;
@@ -27,7 +33,9 @@ export class MongoDatabase {
 
   collection<TSchema extends Document>(name: string): Collection<TSchema> {
     if (!this.database) {
-      throw new Error("MongoDatabase must be connected before accessing collections");
+      throw new Error(
+        "MongoDatabase must be connected before accessing collections",
+      );
     }
 
     return this.database.collection<TSchema>(name);
